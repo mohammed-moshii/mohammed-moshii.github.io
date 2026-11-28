@@ -22,49 +22,25 @@ export const SOC_MODULES = [
     progress: 100,
     difficulty: "Beginner",
     duration: "45 Mins",
-    slideCount: 21,
+    slideCount: 11,
     labCount: "3 Labs Completed (3/3)",
-    tags: ["SOC Models", "Cyber Defence Frameworks", "MITRE ATT&CK"],
-    skills: ["SOC Architecture", "Pyramid of Pain", "Cyber Kill Chain", "Diamond Model", "MITRE ATT&CK"],
-    summary: "Establish defense operations foundation: SOC models, metrics, tools, and Cyber Defence Frameworks (Pyramid of Pain, Cyber Kill Chain, Diamond Model, MITRE ATT&CK).",
+    tags: ["SOC Models", "NIST SP 800-61", "SLA & Metrics"],
+    skills: ["SOC Architecture", "Alert Triage", "MTTD & MTTR Metrics", "NIST SP 800-61", "Escalation SOPs"],
+    summary: "Establish defense operations foundation: SOC models, tier escalations, RFC 2828 taxonomy, MTTD/MTTR metrics, and NIST SP 800-61 workflows.",
 
-    slideSections: [
-      {
-        id: "soc-operations",
-        title: "SOC Operations",
-        slides: [
-          { id: 1, title: "SOC Analyst 2026", image: "/soc-slides/module-01/1.png" },
-          { id: 2, title: "SOC Models", image: "/soc-slides/module-01/2.png" },
-          { id: 3, title: "People, Processes, Technology", image: "/soc-slides/module-01/3.png" },
-          { id: 4, title: "SOC Team Structure", image: "/soc-slides/module-01/4.png" },
-          { id: 5, title: "Analyst Career Path", image: "/soc-slides/module-01/5.png" },
-          { id: 6, title: "Event Management", image: "/soc-slides/module-01/6.png" },
-          { id: 7, title: "Incident Management", image: "/soc-slides/module-01/7.png" },
-          { id: 8, title: "Detection Outcomes", image: "/soc-slides/module-01/8.png" },
-          { id: 9, title: "SOC Metrics", image: "/soc-slides/module-01/9.png" },
-          { id: 10, title: "SOC Tools", image: "/soc-slides/module-01/10.png" },
-          { id: 11, title: "Common Threat Types", image: "/soc-slides/module-01/11.png" }
-        ]
-      },
-      {
-        id: "cyber-defence-frameworks",
-        title: "Cyber Defence Frameworks",
-        slides: [
-          { id: 11, title: "Cyber Defence Frameworks", image: "/soc-slides/module-01/cyber-defence-frameworks/11.png" },
-          { id: 12, title: "Pyramid of Pain — Hashing & IP (Fast Flux)", image: "/soc-slides/module-01/cyber-defence-frameworks/12.png" },
-          { id: 13, title: "Pyramid of Pain — DNS (Punycode)", image: "/soc-slides/module-01/cyber-defence-frameworks/13.png" },
-          { id: 14, title: "Pyramid of Pain — DNS (URL Shorteners)", image: "/soc-slides/module-01/cyber-defence-frameworks/14.png" },
-          { id: 15, title: "Pyramid of Pain — Host Artifacts", image: "/soc-slides/module-01/cyber-defence-frameworks/15.png" },
-          { id: 16, title: "Pyramid of Pain — Network Artifacts", image: "/soc-slides/module-01/cyber-defence-frameworks/16.png" },
-          { id: 17, title: "Cyber Kill Chain", image: "/soc-slides/module-01/cyber-defence-frameworks/17.png" },
-          { id: 18, title: "Diamond Model Overview", image: "/soc-slides/module-01/cyber-defence-frameworks/18.png" },
-          { id: 19, title: "Diamond Model — Event Meta-features", image: "/soc-slides/module-01/cyber-defence-frameworks/19.png" },
-          { id: 20, title: "MITRE ATT&CK — Real Scenario (T1555)", image: "/soc-slides/module-01/cyber-defence-frameworks/20.png" }
-        ]
-      }
+    slides: [
+      { id: 1, title: "SOC Analyst 2026", image: "/soc-slides/module-01/1.png" },
+      { id: 2, title: "SOC Models", image: "/soc-slides/module-01/2.png" },
+      { id: 3, title: "People, Processes, Technology", image: "/soc-slides/module-01/3.png" },
+      { id: 4, title: "SOC Team Structure", image: "/soc-slides/module-01/4.png" },
+      { id: 5, title: "Analyst Career Path", image: "/soc-slides/module-01/5.png" },
+      { id: 6, title: "Event Management", image: "/soc-slides/module-01/6.png" },
+      { id: 7, title: "Incident Management", image: "/soc-slides/module-01/7.png" },
+      { id: 8, title: "Detection Outcomes", image: "/soc-slides/module-01/8.png" },
+      { id: 9, title: "SOC Metrics", image: "/soc-slides/module-01/9.png" },
+      { id: 10, title: "SOC Tools", image: "/soc-slides/module-01/10.png" },
+      { id: 11, title: "Common Threat Types", image: "/soc-slides/module-01/11.png" }
     ],
-
-    slides: [],
 
     theory: {
       overview: "Security Operations Centers operate on strict analytical workflows. In this module, we examine how enterprise telemetry converges into the SIEM and how a Tier 1 SOC analyst approaches incoming alerts methodically.",
@@ -155,78 +131,32 @@ export const SOC_MODULES = [
     progress: 100,
     difficulty: "Intermediate",
     duration: "60 Mins",
-    slideCount: 18,
+    slideCount: 10,
     labCount: "5 Labs Completed (5/5)",
-    tags: ["Cyber Kill Chain", "MITRE ATT&CK", "Pyramid of Pain"],
-    skills: ["Cyber Kill Chain", "MITRE ATT&CK Matrix", "Pyramid of Pain", "IoC Identification", "Threat Intelligence"],
-    summary: "Analyze adversary tradecraft, Indicators of Compromise (IoCs), the Cyber Kill Chain, MITRE ATT&CK mapping, and dissect covert network exfiltration.",
+    tags: ["Cyber Defence Frameworks", "Pyramid of Pain", "MITRE ATT&CK"],
+    skills: ["Pyramid of Pain", "Cyber Kill Chain", "Diamond Model", "MITRE ATT&CK", "Threat Intelligence"],
+    summary: "Master Cyber Defence Frameworks: Pyramid of Pain, Lockheed Martin Cyber Kill Chain, Diamond Model meta-features, MITRE ATT&CK mapping, and IoC methodology.",
 
-    slides: [
+    slideSections: [
       {
-        id: 1,
-        title: "The Cyber Kill Chain & Attack Lifecycle",
-        subtitle: "From Reconnaissance to Actions on Objectives",
-        bullets: [
-          "Lockheed Martin Cyber Kill Chain: Recon ➔ Weaponization ➔ Delivery ➔ Exploitation ➔ Installation ➔ C2 ➔ Actions on Objectives.",
-          "Disrupting an adversary at ANY stage prior to Actions on Objectives neutralizes the intrusion.",
-          "Attacker network lifecycle: Discovery ➔ Command & Control (C2) ➔ Data Staging ➔ Exfiltration."
-        ],
-        diagram: `
- [ Recon ] ──> [ Weaponize ] ──> [ Deliver ] ──> [ Exploit ] ──> [ Install ] ──> [ C2 ] ──> [ Impact ]
-                                                       │
- [ DEFENDER BREAKS CHAIN HERE ] <──────────────────────┘`,
-        takeaway: "The earlier in the kill chain an attack is detected, the less damage and lower the containment costs."
-      },
-      {
-        id: 2,
-        title: "The Pyramid of Pain",
-        subtitle: "How Much Pain Do You Cause the Adversary?",
-        bullets: [
-          "Hash Values (Trivial): MD5/SHA256 — Changing one byte changes the hash instantly.",
-          "IP Addresses (Easy): Attackers easily rotate cloud VPS or Tor exit nodes.",
-          "Domain Names (Simple): Fast-flux DNS and DGA rotate domains hourly.",
-          "TTPs - Tactics, Techniques & Procedures (Tough!): Forcing an adversary to change how they operate wastes months of R&D."
-        ],
-        diagram: `
-                   ▲  [ TTPs ]  ── Tough! (Behavioral Changes)
-                  / \\
-                 /   \\  [ Tools ]  ── Challenging (Rewrite payloads)
-                /     \\
-               /       \\  [ Network/Host Artifacts ] ── Annoying
-              /         \\
-             /           \\  [ Domain Names ] ── Simple
-            /             \\
-           /               \\  [ IP Addresses ] ── Easy
-          /─────────────────\\
-         /    HASH VALUES    \\ ── Trivial (One byte change)`
-      },
-      {
-        id: 3,
-        title: "Anatomy of a C2 Beacon",
-        subtitle: "Heartbeats, Jitter, and Malleable Profiles",
-        bullets: [
-          "C2 Beaconing: Periodic outbound HTTP/HTTPS/DNS requests sent from compromised host to attacker listener requesting commands.",
-          "Sleep Time: Interval between callbacks (e.g., 60 seconds).",
-          "Jitter: Random variance percentage added to sleep time (e.g., 20%) to evade automated statistical detection.",
-          "How to spot: Search for regular periodic spikes in NetFlow histograms or repetitive URI patterns."
-        ],
-        diagram: `
- TIME ➔   [00:00]          [01:03]          [02:08]          [03:02]
- REQUEST:  POST /sync ────> POST /sync ────> POST /sync ────> POST /sync
- INTERVAL: ~60 sec + 5% jitter (Cobalt Strike / Sliver characteristic)`
-      },
-      {
-        id: 4,
-        title: "DNS Tunneling & Covert Exfiltration",
-        subtitle: "Abusing the Internet's Phonebook to Steal Secrets",
-        bullets: [
-          "Organizations frequently permit outbound DNS (UDP 53) unrestricted through enterprise firewalls.",
-          "Adversary registers `attacker-c2.com` and runs an authoritative name server.",
-          "Infected host queries: `bXlwYXNzd29yZDEyMw==.attacker-c2.com`. The encoded data is logged directly by the attacker's DNS server!",
-          "Detection: High volume of Subdomain queries, unusually high entropy in domain labels, and high ratio of TXT/NULL record queries."
+        id: "cyber-defence-frameworks",
+        title: "Cyber Defence Frameworks",
+        slides: [
+          { id: 11, title: "Cyber Defence Frameworks", image: "/soc-slides/module-02/cyber-defence-frameworks/11.png" },
+          { id: 12, title: "Pyramid of Pain — Hashing & IP (Fast Flux)", image: "/soc-slides/module-02/cyber-defence-frameworks/12.png" },
+          { id: 13, title: "Pyramid of Pain — DNS (Punycode)", image: "/soc-slides/module-02/cyber-defence-frameworks/13.png" },
+          { id: 14, title: "Pyramid of Pain — DNS (URL Shorteners)", image: "/soc-slides/module-02/cyber-defence-frameworks/14.png" },
+          { id: 15, title: "Pyramid of Pain — Host Artifacts", image: "/soc-slides/module-02/cyber-defence-frameworks/15.png" },
+          { id: 16, title: "Pyramid of Pain — Network Artifacts", image: "/soc-slides/module-02/cyber-defence-frameworks/16.png" },
+          { id: 17, title: "Cyber Kill Chain", image: "/soc-slides/module-02/cyber-defence-frameworks/17.png" },
+          { id: 18, title: "Diamond Model Overview", image: "/soc-slides/module-02/cyber-defence-frameworks/18.png" },
+          { id: 19, title: "Diamond Model — Event Meta-features", image: "/soc-slides/module-02/cyber-defence-frameworks/19.png" },
+          { id: 20, title: "MITRE ATT&CK — Real Scenario (T1555)", image: "/soc-slides/module-02/cyber-defence-frameworks/20.png" }
         ]
       }
     ],
+
+    slides: [],
 
     theory: {
       overview: "Understanding adversary attack methodology and Indicators of Compromise enables defenders to anticipate threat actor movements before sensitive assets are breached.",
