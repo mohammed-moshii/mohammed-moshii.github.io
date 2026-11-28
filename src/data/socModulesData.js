@@ -735,110 +735,25 @@ SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`,
     progress: 0,
     difficulty: "Advanced",
     duration: "60 Mins",
-    slideCount: 16,
-    labCount: "4 Cloud Range Labs",
-    tags: ["AWS CloudTrail", "Azure Sentinel", "Cloud IAM Security"],
-    skills: ["AWS CloudTrail", "Microsoft Sentinel", "Cloud IAM Auditing", "Multi-Cloud Security", "Container Security"],
-    summary: "Monitor AWS CloudTrail, Azure Monitor, and Google Cloud Audit Logs. Hunt cloud IAM privilege escalation, bucket leaks, and container attacks.",
+    slideCount: 1,
+    labCount: "Cloud Challenges",
+    tags: ["AWS", "Microsoft Azure", "Google Cloud"],
+    skills: ["AWS CloudTrail", "Microsoft Azure", "Google Cloud", "Cloud IAM Auditing", "Cloud Challenges"],
+    summary: "Interactive cloud defense workspace covering AWS, Microsoft Azure, and Google Cloud environments with direct CyberWarfare cloud challenges.",
 
-    slides: [
-      {
-        id: 1,
-        title: "The Cloud Threat Surface",
-        subtitle: "Shared Responsibility & Multi-Cloud Observability",
-        bullets: [
-          "In the Cloud, Identity is the new perimeter: IAM roles, service accounts, and API tokens replace physical network boundaries.",
-          "Shared Responsibility Model: Cloud Provider secures the cloud infrastructure; the Customer secures identity, configurations, workloads, and data.",
-          "Core Telemetry: AWS CloudTrail (management & data events), Amazon GuardDuty, Azure Activity Logs, and Google Cloud Audit Logs."
-        ],
-        diagram: `
- ┌────────────────────────────────────────────────────────┐
- │              CLOUD TELEMETRY INGESTION                 │
- ├────────────────────────────────────────────────────────┤
- │ AWS CloudTrail / VPC Flow Logs / GuardDuty             │
- │ Azure Monitor / Entra ID / Microsoft Sentinel          │
- │ Google Cloud Audit Logs / Security Command Center      │
- └──────────────────────────┬─────────────────────────────┘
-                            ▼
-           [ Enterprise SIEM & Cloud SOAR ]`
-      },
-      {
-        id: 2,
-        title: "Top Cloud Attack Vectors",
-        subtitle: "From Compromised Access Keys to Total Account Takeover",
-        bullets: [
-          "Compromised Credentials: API access keys leaked on GitHub or hardcoded into Docker images.",
-          "Privilege Escalation: Exploiting permissive IAM policies (`iam:AttachUserPolicy`, `iam:PassRole`, `sts:AssumeRole`).",
-          "Public Storage Exposure: S3 buckets or Azure Blob Storage misconfigured with public read/write permissions.",
-          "Instance Metadata Service (IMDS) SSRF: Stealing temporary instance credentials via `http://169.254.169.254`."
-        ]
-      },
-      {
-        id: 3,
-        title: "Hunting Anomalous Cloud Actions",
-        subtitle: "Key CloudTrail Events Every SOC Analyst Monitors",
-        bullets: [
-          "`ConsoleLoginWithoutMFA`: Management console access without multi-factor authentication.",
-          "`CreateAccessKey` / `CreateLoginProfile`: Attacker establishing persistent backdoor access.",
-          "`StopLogging` / `DeleteTrail`: Anti-forensics attempt to blind SOC monitoring.",
-          "`AuthorizeSecurityGroupIngress`: Opening 0.0.0.0/0 to SSH (Port 22) or RDP (Port 3389)."
-        ]
-      }
-    ],
-
-    theory: {
-      overview: "Cloud security operations require mastery over API-driven architecture, IAM permissions, and centralized cloud audit streams.",
-      sections: [
-        {
-          heading: "1. Critical CloudTrail Investigation Commands",
-          content: "Use AWS CLI or SIEM queries to investigate compromised IAM keys:",
-          codeBlock: `# 1. Search for root account activity
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=root
-
-# 2. Check for newly attached Administrator policies
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AttachUserPolicy
-
-# 3. List recent security group rule modifications
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress`
-        }
-      ]
+    flipCard: {
+      badge: "MODULE 08 • CLOUD DEFENSE",
+      title: "SOC for Cloud Environments",
+      subtitle: "Multi-Cloud Security Operations & Challenges",
+      description: "Press below to launch hands-on cloud security challenges across AWS, Microsoft Azure, and Google Cloud.",
+      image: "/soc-slides/module-08/cloud-flip-card.jpg",
+      buttonLabel: "Go To Labs",
+      labUrl: "https://infinity.cyberwarfare.live/cloud/challenges",
+      providers: ["AWS", "Microsoft Azure", "Google Cloud"]
     },
 
-    lab: {
-      title: "Interactive AWS CloudTrail Log Analyzer",
-      scenario: "GuardDuty alerted on an anomalous IAM policy attachment from an external Tor exit node IP. Inspect the CloudTrail JSON event log below to identify the compromised IAM user account.",
-      type: "cloud-sim",
-      cloudTrailEvent: `{
-  "eventVersion": "1.08",
-  "userIdentity": {
-    "type": "IAMUser",
-    "principalId": "AIDAJ456EXAMPLE",
-    "arn": "arn:aws:iam::123456789012:user/dev-deploy-key",
-    "accountId": "123456789012",
-    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
-    "userName": "dev-deploy-key"
-  },
-  "eventTime": "2026-11-26T21:12:00Z",
-  "eventSource": "iam.amazonaws.com",
-  "eventName": "AttachUserPolicy",
-  "awsRegion": "us-east-1",
-  "sourceIPAddress": "198.51.100.89",
-  "userAgent": "aws-cli/2.15.0 Python/3.11.4",
-  "requestParameters": {
-    "userName": "dev-deploy-key",
-    "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
-  },
-  "responseElements": null
-}`,
-      taskInstructions: "1. Examine the userIdentity and requestParameters.\n2. Note the userName: 'dev-deploy-key'.\n3. Confirm that AdministratorAccess was attached from IP 198.51.100.89."
-    },
-
-    challenge: {
-      question: "What is the compromised AWS IAM user account name that attached AdministratorAccess to itself in the CloudTrail log?",
-      targetKey: "dev-deploy-key",
-      flag: "flag{cl0ud_1am_pr1v_3sc_d3t3ct3d}",
-      hint: "Look at the userName inside userIdentity and requestParameters: 'dev-deploy-key'. The flag is flag{cl0ud_1am_pr1v_3sc_d3t3ct3d}",
-      points: 150
-    }
+    slides: [],
+    lab: null,
+    challenge: null
   }
 ];

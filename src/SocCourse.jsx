@@ -159,6 +159,7 @@ const SocCourse = () => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isWorkspaceSidebarOpen, setIsWorkspaceSidebarOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isFlipCardFlipped, setIsFlipCardFlipped] = useState(false);
 
   // Persistence of completed challenges
   const [completedChallenges, setCompletedChallenges] = useState(() => {
@@ -208,6 +209,7 @@ const SocCourse = () => {
     setB64Decoded('');
     setSplunkResults(null);
     setIsWorkspaceSidebarOpen(false);
+    setIsFlipCardFlipped(false);
   }
 
   // Resolve full-screen route module from URL parameter
@@ -391,16 +393,18 @@ const SocCourse = () => {
         <header className="h-16 shrink-0 bg-surface-container/95 backdrop-blur-xl border-b border-outline-variant/30 px-4 lg:px-6 flex items-center justify-between gap-3 z-40">
           <div className="flex items-center gap-3 min-w-0">
             {/* Mobile Sidebar Drawer Toggle */}
-            <button
-              type="button"
-              onClick={() => setIsWorkspaceSidebarOpen(!isWorkspaceSidebarOpen)}
-              aria-label="Toggle Slides and Labs Sidebar"
-              className="lg:hidden p-2 rounded-lg bg-surface-container-high text-on-surface hover:text-primary border border-outline-variant/30 transition-colors"
-            >
-              <span className="material-symbols-outlined text-xl leading-none">
-                {isWorkspaceSidebarOpen ? 'close' : 'menu'}
-              </span>
-            </button>
+            {!routeModule.flipCard && (
+              <button
+                type="button"
+                onClick={() => setIsWorkspaceSidebarOpen(!isWorkspaceSidebarOpen)}
+                aria-label="Toggle Slides and Labs Sidebar"
+                className="lg:hidden p-2 rounded-lg bg-surface-container-high text-on-surface hover:text-primary border border-outline-variant/30 transition-colors"
+              >
+                <span className="material-symbols-outlined text-xl leading-none">
+                  {isWorkspaceSidebarOpen ? 'close' : 'menu'}
+                </span>
+              </button>
+            )}
 
             {/* Back to Course */}
             <Link
@@ -489,7 +493,132 @@ const SocCourse = () => {
           </div>
         </header>
 
-        {/* FULL-SCREEN BODY: SIMPLE SIDEBAR ("SLIDES" & "LABS") + MAIN STAGE */}
+        {/* FULL-SCREEN BODY: FLIP CARD (MODULE 08) OR SIDEBAR + STAGE */}
+        {routeModule.flipCard ? (
+          <main className="flex-1 overflow-y-auto bg-surface flex items-center justify-center p-4 sm:p-8 relative">
+            {/* Ambient Cloud Glow */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+              <div className="w-[460px] h-[460px] rounded-full bg-primary/10 blur-[120px] -translate-x-28 -translate-y-12" />
+              <div className="w-[420px] h-[420px] rounded-full bg-amber-500/10 blur-[120px] translate-x-28 translate-y-16" />
+            </div>
+
+            {/* BIG INTERACTIVE 3D FLIP CARD (NO SIDEBAR) */}
+            <div
+              className="relative z-10 cursor-pointer select-none focus:outline-none group"
+              style={{
+                width: 'min(88vw, calc(80vh * 686 / 1024), 520px)',
+                aspectRatio: '686 / 1024',
+                perspective: '1600px'
+              }}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isFlipCardFlipped}
+              aria-label={isFlipCardFlipped ? 'Flip cloud card back to front image' : 'Flip cloud card to reveal Go To Labs button'}
+              onClick={() => setIsFlipCardFlipped(prev => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsFlipCardFlipped(prev => !prev);
+                }
+              }}
+            >
+              <div
+                className="relative w-full h-full transition-transform duration-700 ease-out"
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform: isFlipCardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
+                }}
+              >
+                {/* FRONT FACE: SHARED IMAGE */}
+                <div
+                  className={`absolute inset-0 rounded-3xl overflow-hidden border-2 border-primary/45 shadow-[0_0_50px_rgba(56,189,248,0.2)] bg-[#060d18] transition-colors group-hover:border-primary/80 ${
+                    isFlipCardFlipped ? 'pointer-events-none' : ''
+                  }`}
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden'
+                  }}
+                >
+                  <img
+                    src={routeModule.flipCard.image}
+                    alt={routeModule.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-center">
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-primary/50 text-xs font-mono font-semibold text-white shadow-lg group-hover:border-primary group-hover:text-primary transition-colors">
+                      <span className="material-symbols-outlined text-base text-primary">360</span>
+                      <span>Click Card to Flip</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* BACK FACE: GO TO LABS CTA */}
+                <div
+                  className={`absolute inset-0 rounded-3xl overflow-hidden border-2 border-primary/65 bg-gradient-to-br from-[#071326] via-[#0c1c36] to-[#050d1c] p-6 sm:p-10 flex flex-col items-center justify-between text-center shadow-[0_0_60px_rgba(56,189,248,0.25)] ${
+                    !isFlipCardFlipped ? 'pointer-events-none' : ''
+                  }`}
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)'
+                  }}
+                >
+                  <div className="w-full flex items-center justify-center">
+                    <span className="px-3.5 py-1 rounded-full bg-primary/15 border border-primary/40 font-mono text-xs font-bold text-primary tracking-wider uppercase">
+                      {routeModule.flipCard.badge}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-5 my-auto">
+                    <div className="w-20 h-20 rounded-2xl bg-primary/15 border border-primary/45 flex items-center justify-center text-primary shadow-[0_0_30px_rgba(56,189,248,0.25)]">
+                      <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+                        cloud_done
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <h2 className="soc-clean-heading text-2xl sm:text-3xl font-bold text-white m-0">
+                        {routeModule.flipCard.title}
+                      </h2>
+                      <p className="font-body-md text-body-md text-on-surface-variant m-0 max-w-sm leading-relaxed">
+                        {routeModule.flipCard.description}
+                      </p>
+                    </div>
+
+                    {Array.isArray(routeModule.flipCard.providers) && (
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {routeModule.flipCard.providers.map((provider) => (
+                          <span
+                            key={provider}
+                            className="px-3 py-1 rounded-lg bg-surface-container-highest/70 border border-outline-variant/40 font-mono text-xs font-semibold text-slate-200"
+                          >
+                            {provider}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <a
+                      href={routeModule.flipCard.labUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-2 px-8 py-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-base sm:text-lg inline-flex items-center gap-2.5 shadow-[0_0_28px_rgba(56,189,248,0.4)] hover:scale-105 transition-all no-underline"
+                    >
+                      <span>{routeModule.flipCard.buttonLabel || 'Go To Labs'}</span>
+                      <span className="material-symbols-outlined text-xl">open_in_new</span>
+                    </a>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-outline">
+                    <span className="material-symbols-outlined text-sm">360</span>
+                    <span>Click card to flip back</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </main>
+        ) : (
         <div className="flex-1 flex relative overflow-hidden">
           {/* Mobile Overlay Backdrop */}
           {isWorkspaceSidebarOpen && (
@@ -1189,6 +1318,7 @@ const SocCourse = () => {
             </div>
           </main>
         </div>
+        )}
       </div>
     );
   }
