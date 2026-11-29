@@ -809,15 +809,62 @@ const SocCourse = () => {
                     </div>
                   </div>
 
-                  {/* IMAGE SLIDE DISPLAY (e.g., Module 01 Slides 1–11) */}
+                  {/* IMAGE SLIDE DISPLAY */}
                   {currentSlide?.image ? (
-                    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-outline-variant/30 shadow-xl">
-                      <img
-                        src={currentSlide.image}
-                        alt={`Slide ${currentSlideIndex + 1}: ${currentSlide.title || routeModule.title}`}
-                        className="w-full h-full object-contain select-none"
-                      />
-                    </div>
+                    <>
+                      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-outline-variant/30 shadow-xl">
+                        {currentSlide.link ? (
+                          <a
+                            href={currentSlide.link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`${currentSlide.link.label} (${currentSlide.link.url})`}
+                            className="block relative w-full h-full cursor-pointer group"
+                          >
+                            <img
+                              src={currentSlide.image}
+                              alt={`Slide ${currentSlideIndex + 1}: ${currentSlide.title || routeModule.title}`}
+                              className="w-full h-full object-contain select-none"
+                            />
+                            <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-primary/50 text-xs font-mono font-semibold text-white inline-flex items-center gap-1.5 shadow-lg group-hover:border-primary group-hover:text-primary transition-colors">
+                              <span>{currentSlide.link.buttonText || 'Open Link'}</span>
+                              <span className="material-symbols-outlined text-sm">open_in_new</span>
+                            </span>
+                          </a>
+                        ) : (
+                          <img
+                            src={currentSlide.image}
+                            alt={`Slide ${currentSlideIndex + 1}: ${currentSlide.title || routeModule.title}`}
+                            className="w-full h-full object-contain select-none"
+                          />
+                        )}
+                      </div>
+
+                      {currentSlide.link && (
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 sm:px-5 rounded-xl bg-primary/10 border border-primary/35">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="material-symbols-outlined text-xl text-primary shrink-0">link</span>
+                            <div className="min-w-0">
+                              <span className="block text-sm font-semibold text-white truncate">
+                                {currentSlide.link.label}
+                              </span>
+                              <span className="block font-mono text-xs text-primary/90 truncate">
+                                {currentSlide.link.url}
+                              </span>
+                            </div>
+                          </div>
+                          <a
+                            href={currentSlide.link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors shrink-0 no-underline"
+                          >
+                            <span>{currentSlide.link.buttonText || 'Open Link'}</span>
+                            <span className="material-symbols-outlined text-base">open_in_new</span>
+                          </a>
+                        </div>
+                      )}
+                    </>
                   ) : (
                     /* FALLBACK STRUCTURED SLIDE DISPLAY (Modules 02–08) */
                     <div className="py-2">

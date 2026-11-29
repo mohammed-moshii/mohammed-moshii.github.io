@@ -585,7 +585,16 @@ index=winsec EventCode=1102 OR EventCode=104
         title: "MISP",
         slides: [
           { id: 21, title: "Cyber Threat Intelligence", image: "/soc-slides/module-05/misp/21.png" },
-          { id: 22, title: "MISP — Download MISP", image: "/soc-slides/module-05/misp/22.png" },
+          {
+            id: 22,
+            title: "MISP — Download MISP",
+            image: "/soc-slides/module-05/misp/22.png",
+            link: {
+              label: "Download MISP Images",
+              url: "https://images.misp-project.org/latest_MISP/",
+              buttonText: "Download MISP"
+            }
+          },
           { id: 23, title: "MISP Use Cases & Threat Intelligence", image: "/soc-slides/module-05/misp/23.png" },
           { id: 24, title: "What Does MISP Support?", image: "/soc-slides/module-05/misp/24.png" },
           { id: 25, title: "How to Add an Event (Case Workflow)", image: "/soc-slides/module-05/misp/25.png" },
@@ -602,7 +611,16 @@ index=winsec EventCode=1102 OR EventCode=104
           { id: 36, title: "Enable & Fetch CIRCL OSINT Feeds", image: "/soc-slides/module-05/misp/36.png" },
           { id: 37, title: "Administration → Jobs", image: "/soc-slides/module-05/misp/37.png" },
           { id: 38, title: "Monitoring MISP Background Fetch & Enrichment Jobs", image: "/soc-slides/module-05/misp/38.png" },
-          { id: 39, title: "MISP Book Reference", image: "/soc-slides/module-05/misp/39.png" }
+          {
+            id: 39,
+            title: "MISP Book Reference",
+            image: "/soc-slides/module-05/misp/39.png",
+            link: {
+              label: "Official MISP Book & Documentation",
+              url: "https://github.com/MISP/misp-book/",
+              buttonText: "Open MISP Book"
+            }
+          }
         ]
       }
     ],
