@@ -211,10 +211,10 @@ export const SOC_MODULES = [
     progress: 100,
     difficulty: "Intermediate",
     duration: "55 Mins",
-    slideCount: 32,
+    slideCount: 38,
     labCount: "2 TryHackMe Rooms",
-    tags: ["Log Pipeline", "System Auditing", "Elasticsearch"],
-    skills: ["Windows Event Logs", "System Auditing", "Elasticsearch & Fleet", "Elastic Agent", "KQL Log Filtering"],
+    tags: ["Log Pipeline", "System Auditing", "ELK Stack"],
+    skills: ["Windows Event Logs", "System Auditing", "ELK Stack Architecture", "Elastic Agent", "KQL Log Filtering"],
     summary: "Master centralized log collection, Windows file system auditing, Event ID 4663 verification, and setting up Elastic Cloud, Fleet, and Elastic Agent telemetry pipelines.",
 
     slideSections: [
@@ -233,6 +233,18 @@ export const SOC_MODULES = [
           { id: 19, title: "Configure Advanced Auditing Permissions", image: "/soc-slides/module-03/system-auditing/19.png" },
           { id: 20, title: "Edit the Monitored File (cysa.conf)", image: "/soc-slides/module-03/system-auditing/20.png" },
           { id: 21, title: "Event Viewer Security Log (Event ID 4663)", image: "/soc-slides/module-03/system-auditing/21.png" }
+        ]
+      },
+      {
+        id: "elk-stack",
+        title: "Elastic (ELK) Stack",
+        slides: [
+          { id: 25, title: "The Elastic (ELK) Stack", image: "/soc-slides/module-03/elk-stack/25.png" },
+          { id: 26, title: "Elasticsearch — Core Capabilities", image: "/soc-slides/module-03/elk-stack/26.png" },
+          { id: 27, title: "Logstash — Ingestion Pipeline", image: "/soc-slides/module-03/elk-stack/27.png" },
+          { id: 28, title: "Kibana — Visual Intelligence", image: "/soc-slides/module-03/elk-stack/28.png" },
+          { id: 29, title: "Beats — Lightweight Shippers", image: "/soc-slides/module-03/elk-stack/29.png" },
+          { id: 30, title: "Beats vs. Logstash", image: "/soc-slides/module-03/elk-stack/30.png" }
         ]
       },
       {
