@@ -456,64 +456,121 @@ index=winsec EventCode=1102 OR EventCode=104
     progress: 0,
     difficulty: "Advanced",
     duration: "50 Mins",
-    slideCount: 16,
+    slideCount: 93,
     labCount: "4 Cyber Labs",
-    tags: ["Threat Hunting", "Sigma Rules", "YARA Signatures"],
-    skills: ["Threat Hunting", "Sigma Rules", "YARA Signatures", "Beaconing Detection", "Living off the Land"],
-    summary: "Execute hypothesis-driven threat hunting, create custom Sigma and YARA detection rules, and identify stealthy LOLBAS persistence.",
+    tags: ["YARA Signatures", "Wireshark Forensics", "Threat Hunting"],
+    skills: ["YARA Rules", "Wireshark PCAP Analysis", "Display Filters", "HTTPS Decryption", "Threat Hunting"],
+    summary: "Master YARA pattern-matching rule engineering and Wireshark deep packet forensics for proactive threat hunting and C2 traffic analysis.",
 
-    slides: [
+    slideSections: [
       {
-        id: 1,
-        title: "Proactive Threat Hunting Philosophy",
-        subtitle: "Assume Breach: Finding What Alerts Missed",
-        bullets: [
-          "Reactive Detection: Waiting for an alert rule to trigger on known signatures.",
-          "Proactive Threat Hunting: Hypothesis-driven searching through historical telemetry assuming an adversary is already inside.",
-          "Hunting Loop: Hypothesis Formulation ➔ Telemetry Collection & Tool Execution ➔ Pattern Identification ➔ New Automated Detection."
-        ],
-        diagram: `
- ┌────────────────────────────────────────────────────────┐
- │            THE PROACTIVE HUNTING CYCLE                 │
- ├────────────────────────────────────────────────────────┤
- │ 1. Formulate Hypothesis (e.g. "Adversary uses LOLBAS") │
- │ 2. Query SIEM Telemetry & Endpoint Artifacts           │
- │ 3. Uncover Anomalies & Unknown Unknowns               │
- │ 4. Author Permanent Sigma / YARA Rule                  │
- └────────────────────────────────────────────────────────┘`
-      },
-      {
-        id: 2,
-        title: "Sigma Rule Architecture",
-        subtitle: "The Vendor-Agnostic Detection Standard",
-        bullets: [
-          "Sigma allows detection engineers to write detection signatures once in clean YAML and compile to Splunk SPL, Elastic KQL, or Sentinel.",
-          "Structure: title, status, description, logsource (category, product), detection (selection, condition), falsepositives.",
-          "Enables rapid sharing of newly discovered APT detection logic across the global blue team community."
+        id: "yara",
+        title: "YARA",
+        slides: [
+          { id: 1, title: "Threat Hunting & Pattern Matching with YARA", image: "/soc-slides/module-05/yara/01.png" },
+          { id: 2, title: "Agenda — YARA Training Outline", image: "/soc-slides/module-05/yara/02.png" },
+          { id: 3, title: "Who or What is YARA", image: "/soc-slides/module-05/yara/03.png" },
+          { id: 4, title: "YARA — Acronym & Overview", image: "/soc-slides/module-05/yara/04.png" },
+          { id: 5, title: "YARA Creator — Victor M. Alvarez (@plusvic)", image: "/soc-slides/module-05/yara/05.png" },
+          { id: 6, title: "YARA Workflow & CLI Usage", image: "/soc-slides/module-05/yara/06.png" },
+          { id: 7, title: "Structural Anatomy of a Custom Detection Rule", image: "/soc-slides/module-05/yara/07.png" },
+          { id: 8, title: "Strings — The First Door", image: "/soc-slides/module-05/yara/08.png" },
+          { id: 9, title: "Strings Tool Output (moshii.dll)", image: "/soc-slides/module-05/yara/09.png" },
+          { id: 10, title: "Strings — IP Pattern & Regex Search", image: "/soc-slides/module-05/yara/10.png" },
+          { id: 11, title: "Why Does Malware Use Strings?", image: "/soc-slides/module-05/yara/11.png" },
+          { id: 12, title: "Power of Strings", image: "/soc-slides/module-05/yara/12.png" },
+          { id: 13, title: "File vs Directory Scanning with YARA", image: "/soc-slides/module-05/yara/13.png" },
+          { id: 14, title: "Rule Find_IPs — Regex with Modifiers", image: "/soc-slides/module-05/yara/14.png" },
+          { id: 15, title: "Scanning Single File (yara -w -s)", image: "/soc-slides/module-05/yara/15.png" },
+          { id: 16, title: "Recursive Directory Scan (yara -w -s -r)", image: "/soc-slides/module-05/yara/16.png" },
+          { id: 17, title: "Using hash Module (hash.sha1)", image: "/soc-slides/module-05/yara/17.png" },
+          { id: 18, title: "Executing Hash Rule (Detect_Actual_File_By_Hash)", image: "/soc-slides/module-05/yara/18.png" },
+          { id: 19, title: "YARA Rule Design Tips (DSL Overview)", image: "/soc-slides/module-05/yara/19.png" },
+          { id: 20, title: "YARA Built-in Modules (PE, ELF, Cuckoo)", image: "/soc-slides/module-05/yara/20.png" },
+          { id: 21, title: "The Modifiers (nocase, ascii, wide)", image: "/soc-slides/module-05/yara/21.png" },
+          { id: 22, title: "Modifier Deep Dive — ASCII", image: "/soc-slides/module-05/yara/22.png" },
+          { id: 23, title: "Modifier Deep Dive — WIDE (UTF-16)", image: "/soc-slides/module-05/yara/23.png" },
+          { id: 24, title: "Combined Rule Example (Itqan_Rule)", image: "/soc-slides/module-05/yara/24.png" },
+          { id: 25, title: "VirusTotal Inspection (putty.rar)", image: "/soc-slides/module-05/yara/25.png" },
+          { id: 26, title: "Custom Rule — Detect_Malicious_PowerShell_Payload", image: "/soc-slides/module-05/yara/26.png" },
+          { id: 27, title: "Scanning Malicious Binary (putty.exe)", image: "/soc-slides/module-05/yara/27.png" },
+          { id: 28, title: "Extracting Encoded PowerShell String", image: "/soc-slides/module-05/yara/28.png" },
+          { id: 29, title: "Spotting Base64 & GzipStream Decompression", image: "/soc-slides/module-05/yara/29.png" },
+          { id: 30, title: "Decoding Payload in CyberChef", image: "/soc-slides/module-05/yara/30.png" },
+          { id: 31, title: "YARA Rule Naming Convention", image: "/soc-slides/module-05/yara/31.png" },
+          { id: 32, title: "Auto-Generating Rules (yarGen & AI)", image: "/soc-slides/module-05/yara/32.png" },
+          { id: 33, title: "Quick Analysis Pipeline (VirusTotal, YARA, KLara)", image: "/soc-slides/module-05/yara/33.png" },
+          { id: 34, title: "GReAT's KLara Project Overview", image: "/soc-slides/module-05/yara/34.png" },
+          { id: 35, title: "KLara Web Interface — Current Jobs", image: "/soc-slides/module-05/yara/35.png" },
+          { id: 36, title: "KLara — Submitting Rules & Security Test", image: "/soc-slides/module-05/yara/36.png" },
+          { id: 37, title: "KLara — Job Management & Tag Deletion", image: "/soc-slides/module-05/yara/37.png" },
+          { id: 38, title: "KLara — Outbound Callback Inspection", image: "/soc-slides/module-05/yara/38.png" },
+          { id: 39, title: "KLara — Stored Event Verification", image: "/soc-slides/module-05/yara/39.png" }
         ]
       },
       {
-        id: 3,
-        title: "YARA Rule Engineering for Memory Hunting",
-        subtitle: "Pattern Matching for Malware Analysts & SOC Hunters",
-        bullets: [
-          "YARA is the Swiss Army knife for pattern matching in binaries, files, and memory dumps.",
-          "Structure: `rule RuleName { meta: ... strings: ... condition: ... }`.",
-          "Strings support ASCII, wide (UTF-16), hexadecimal byte patterns, and regex.",
-          "Example condition: `uint16(0) == 0x5A4D and any of ($str*)` (Verifies Windows PE header `MZ` before matching strings)."
-        ],
-        diagram: `
- rule Detect_CobaltStrike_Beacon {
-     meta:
-         author = "Mohammed Moshii"
-     strings:
-         $mz = { 4D 5A }
-         $c2_pipe = "\\\\.\\pipe\\msagent_" ascii
-     condition:
-         $mz at 0 and $c2_pipe
- }`
+        id: "wireshark",
+        title: "Wireshark",
+        slides: [
+          { id: 40, title: "Wireshark for Cyber Security", image: "/soc-slides/module-05/wireshark/40.png" },
+          { id: 41, title: "Agenda — Wireshark Threat Hunting", image: "/soc-slides/module-05/wireshark/41.png" },
+          { id: 42, title: "Create Your Threat-Hunting Profile", image: "/soc-slides/module-05/wireshark/42.png" },
+          { id: 43, title: "Profile Context Menu (New / Switch to)", image: "/soc-slides/module-05/wireshark/43.png" },
+          { id: 44, title: "Wireshark Configuration Profiles Dialog", image: "/soc-slides/module-05/wireshark/44.png" },
+          { id: 45, title: "Creating Threat-Hunter Profile", image: "/soc-slides/module-05/wireshark/45.png" },
+          { id: 46, title: "Wireshark Three-Pane Workspace & Active Profile", image: "/soc-slides/module-05/wireshark/46.png" },
+          { id: 47, title: "Opening Edit → Preferences", image: "/soc-slides/module-05/wireshark/47.png" },
+          { id: 48, title: "Configuring Appearance → Columns", image: "/soc-slides/module-05/wireshark/48.png" },
+          { id: 49, title: "Configuring Font and Colors", image: "/soc-slides/module-05/wireshark/49.png" },
+          { id: 50, title: "Selecting Filter Color Palette", image: "/soc-slides/module-05/wireshark/50.png" },
+          { id: 51, title: "Customizing Panes in Appearance → Layout", image: "/soc-slides/module-05/wireshark/51.png" },
+          { id: 52, title: "Using Packet Diagram Pane View", image: "/soc-slides/module-05/wireshark/52.png" },
+          { id: 53, title: "Setting View → Time Display Format (UTC)", image: "/soc-slides/module-05/wireshark/53.png" },
+          { id: 54, title: "Cyber Kill Chain & Defensive Controls", image: "/soc-slides/module-05/wireshark/54.png" },
+          { id: 55, title: "TCP Three-Way Handshake", image: "/soc-slides/module-05/wireshark/55.png" },
+          { id: 56, title: "HTTP Request Methods Overview", image: "/soc-slides/module-05/wireshark/56.png" },
+          { id: 57, title: "High-Impact Display Filters", image: "/soc-slides/module-05/wireshark/57.png" },
+          { id: 58, title: "Display Filter Auto-Suggestions", image: "/soc-slides/module-05/wireshark/58.png" },
+          { id: 59, title: "Filtering HTTP Requests (http.request)", image: "/soc-slides/module-05/wireshark/59.png" },
+          { id: 60, title: "Display Filter Precedence Warning (Yellow Bar)", image: "/soc-slides/module-05/wireshark/60.png" },
+          { id: 61, title: "Display Filter Boolean Operators", image: "/soc-slides/module-05/wireshark/61.png" },
+          { id: 62, title: "Filtering Web Traffic (http.request or tls.handshake.type eq 1)", image: "/soc-slides/module-05/wireshark/62.png" },
+          { id: 63, title: "Inspecting OpenWire HTTP Requests", image: "/soc-slides/module-05/wireshark/63.png" },
+          { id: 64, title: "Right-Click → Follow TCP / HTTP Stream", image: "/soc-slides/module-05/wireshark/64.png" },
+          { id: 65, title: "Searching for EXE Payloads (Magic Bytes 4D:5A)", image: "/soc-slides/module-05/wireshark/65.png" },
+          { id: 66, title: "Filtering PE Magic Bytes (http.file_data == 4d:5a)", image: "/soc-slides/module-05/wireshark/66.png" },
+          { id: 67, title: "Applying Context Menu Filters (Apply as Filter)", image: "/soc-slides/module-05/wireshark/67.png" },
+          { id: 68, title: "Exporting Objects Overview", image: "/soc-slides/module-05/wireshark/68.png" },
+          { id: 69, title: "File → Export Objects → HTTP", image: "/soc-slides/module-05/wireshark/69.png" },
+          { id: 70, title: "Exporting HTTP Object List (c119-OpenWire.pcap)", image: "/soc-slides/module-05/wireshark/70.png" },
+          { id: 71, title: "Decrypting HTTPS Traffic", image: "/soc-slides/module-05/wireshark/71.png" },
+          { id: 72, title: "Filtering TLS Client Hello (tls.handshake.type eq 1)", image: "/soc-slides/module-05/wireshark/72.png" },
+          { id: 73, title: "Encrypted TLS Stream Prior to Key Log", image: "/soc-slides/module-05/wireshark/73.png" },
+          { id: 74, title: "Opening Preferences for TLS Keys", image: "/soc-slides/module-05/wireshark/74.png" },
+          { id: 75, title: "Navigating to Protocols → TLS", image: "/soc-slides/module-05/wireshark/75.png" },
+          { id: 76, title: "Loading Pre-Master-Secret Key Log File", image: "/soc-slides/module-05/wireshark/76.png" },
+          { id: 77, title: "Encrypted Client Hello + Decrypted HTTP Overlay", image: "/soc-slides/module-05/wireshark/77.png" },
+          { id: 78, title: "Follow Decrypted HTTP Stream Payload", image: "/soc-slides/module-05/wireshark/78.png" },
+          { id: 79, title: "Network Forensics Lab", image: "/soc-slides/module-05/wireshark/79.png" },
+          { id: 80, title: "Alert Investigation vs Proactive Threat Hunting", image: "/soc-slides/module-05/wireshark/80.png" },
+          { id: 81, title: "OpenWire PCAP Lab — C2 IP & Port (Q1–Q2)", image: "/soc-slides/module-05/wireshark/81.png" },
+          { id: 82, title: "Wireshark Statistics → Conversations", image: "/soc-slides/module-05/wireshark/82.png" },
+          { id: 83, title: "Identifying High-Volume IPv4 Conversations", image: "/soc-slides/module-05/wireshark/83.png" },
+          { id: 84, title: "Filtering Initial SYN Packet (tcp.flags == 0x02)", image: "/soc-slides/module-05/wireshark/84.png" },
+          { id: 85, title: "Verifying SYN/ACK Handshake on Port 61616", image: "/soc-slides/module-05/wireshark/85.png" },
+          { id: 86, title: "OpenWire PCAP Lab — Vulnerable Service (Q3)", image: "/soc-slides/module-05/wireshark/86.png" },
+          { id: 87, title: "Follow TCP Stream — ActiveMQ OpenWire RCE Payload", image: "/soc-slides/module-05/wireshark/87.png" },
+          { id: 88, title: "OpenWire PCAP Lab — C2, Dropped Binary & Class (Q4–Q6)", image: "/soc-slides/module-05/wireshark/88.png" },
+          { id: 89, title: "Filtering Payload Request (http.request.uri matches \".xml\")", image: "/soc-slides/module-05/wireshark/89.png" },
+          { id: 90, title: "Inspecting invoice.xml ProcessBuilder Command", image: "/soc-slides/module-05/wireshark/90.png" },
+          { id: 91, title: "OpenWire PCAP Lab — CVE Identifier (Q7)", image: "/soc-slides/module-05/wireshark/91.png" },
+          { id: 92, title: "OpenWire PCAP Lab — Patched Class & Method (Q8)", image: "/soc-slides/module-05/wireshark/92.png" },
+          { id: 93, title: "Patch Diff Verification (AMQ-9370 validateIsThrowable)", image: "/soc-slides/module-05/wireshark/93.png" }
+        ]
       }
     ],
+
+    slides: [],
 
     theory: {
       overview: "Proactive threat detection transforms defensive operations from reactive firefighting into systematic adversary hunting.",

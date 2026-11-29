@@ -790,7 +790,7 @@ const SocCourse = () => {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
                       {activeSlides.map((_, idx) => (
                         <button
                           key={idx}
