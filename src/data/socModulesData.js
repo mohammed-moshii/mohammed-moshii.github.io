@@ -456,11 +456,11 @@ index=winsec EventCode=1102 OR EventCode=104
     progress: 0,
     difficulty: "Advanced",
     duration: "50 Mins",
-    slideCount: 93,
+    slideCount: 112,
     labCount: "4 Cyber Labs",
-    tags: ["YARA Signatures", "Wireshark Forensics", "Threat Hunting"],
-    skills: ["YARA Rules", "Wireshark PCAP Analysis", "Display Filters", "HTTPS Decryption", "Threat Hunting"],
-    summary: "Master YARA pattern-matching rule engineering and Wireshark deep packet forensics for proactive threat hunting and C2 traffic analysis.",
+    tags: ["YARA Signatures", "Wireshark Forensics", "MISP Threat Intel"],
+    skills: ["YARA Rules", "Wireshark PCAP Analysis", "MISP Threat Sharing", "IOC Enrichment", "Threat Hunting"],
+    summary: "Master YARA pattern-matching rules, Wireshark deep packet forensics, and MISP threat intelligence sharing for proactive hunting.",
 
     slideSections: [
       {
@@ -566,6 +566,31 @@ index=winsec EventCode=1102 OR EventCode=104
           { id: 91, title: "OpenWire PCAP Lab — CVE Identifier (Q7)", image: "/soc-slides/module-05/wireshark/91.png" },
           { id: 92, title: "OpenWire PCAP Lab — Patched Class & Method (Q8)", image: "/soc-slides/module-05/wireshark/92.png" },
           { id: 93, title: "Patch Diff Verification (AMQ-9370 validateIsThrowable)", image: "/soc-slides/module-05/wireshark/93.png" }
+        ]
+      },
+      {
+        id: "misp",
+        title: "MISP",
+        slides: [
+          { id: 21, title: "Cyber Threat Intelligence", image: "/soc-slides/module-05/misp/21.png" },
+          { id: 22, title: "MISP — Download MISP", image: "/soc-slides/module-05/misp/22.png" },
+          { id: 23, title: "MISP Use Cases & Threat Intelligence", image: "/soc-slides/module-05/misp/23.png" },
+          { id: 24, title: "What Does MISP Support?", image: "/soc-slides/module-05/misp/24.png" },
+          { id: 25, title: "How to Add an Event (Case Workflow)", image: "/soc-slides/module-05/misp/25.png" },
+          { id: 26, title: "MISP Event Workflow Steps", image: "/soc-slides/module-05/misp/26.png" },
+          { id: 27, title: "Add Event — Fake Zoom BlackSuit Case", image: "/soc-slides/module-05/misp/27.png" },
+          { id: 28, title: "Add Attribute — External Analysis Link", image: "/soc-slides/module-05/misp/28.png" },
+          { id: 29, title: "Event Attributes View", image: "/soc-slides/module-05/misp/29.png" },
+          { id: 30, title: "Enrich Event Preparation (71 Attributes)", image: "/soc-slides/module-05/misp/30.png" },
+          { id: 31, title: "Enrich Event — DNS, YARA Query & MalwareBazaar", image: "/soc-slides/module-05/misp/31.png" },
+          { id: 32, title: "Generated Hash YARA Rules from Enrichment", image: "/soc-slides/module-05/misp/32.png" },
+          { id: 33, title: "Publish Event Confirmation", image: "/soc-slides/module-05/misp/33.png" },
+          { id: 34, title: "Get Feeds Overview", image: "/soc-slides/module-05/misp/34.png" },
+          { id: 35, title: "Sync Actions → List Feeds", image: "/soc-slides/module-05/misp/35.png" },
+          { id: 36, title: "Enable & Fetch CIRCL OSINT Feeds", image: "/soc-slides/module-05/misp/36.png" },
+          { id: 37, title: "Administration → Jobs", image: "/soc-slides/module-05/misp/37.png" },
+          { id: 38, title: "Monitoring MISP Background Fetch & Enrichment Jobs", image: "/soc-slides/module-05/misp/38.png" },
+          { id: 39, title: "MISP Book Reference", image: "/soc-slides/module-05/misp/39.png" }
         ]
       }
     ],
