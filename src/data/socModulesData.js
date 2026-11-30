@@ -632,8 +632,8 @@ index=winsec EventCode=1102 OR EventCode=104
     difficulty: "Advanced",
     duration: "65 Mins",
     slideCount: 16,
-    labCount: "4 Simulation Labs",
-    tags: ["NIST SP 800-61", "Host Containment", "Playbooks"],
+    labCount: "1 TryHackMe Room",
+    tags: ["NIST SP 800-61", "Host Containment", "TryHackMe"],
     skills: ["Incident Lifecycle", "Host Containment", "Network Isolation", "Remediation Playbooks", "Evidence Preservation"],
     summary: "Execute the NIST SP 800-61 IR lifecycle. Triage malicious phishing emails, execute emergency host containment, and neutralize live ransomware outbreaks.",
 
@@ -717,31 +717,24 @@ winpmem.exe -o C:\\Forensics\\mem_dump.raw`
     },
 
     lab: {
-      title: "Interactive Phishing Email Header Analyzer",
-      scenario: "A finance employee reported an email claiming to be from the CEO demanding urgent wire transfer. Review the raw email headers to identify the real sender IP and phishing attachment.",
-      type: "email-header-sim",
-      rawHeaders: `From: "CEO John Miller" <john.miller@ceo-corporate.com>
-To: sarah.connor@corp.local
-Subject: URGENT: Wire Transfer Invoice Attached
-Date: Thu, 26 Nov 2026 04:12:10 +0000
-Return-Path: <attacker@spoofed-phish-domain.xyz>
-Received: from mail.spoofed-phish-domain.xyz (mail.spoofed-phish-domain.xyz [198.51.100.77])
-    by mail.corp.local with ESMTP id a91k28fa;
-Authentication-Results: mail.corp.local;
-    spf=fail (sender IP 198.51.100.77 is not permitted)
-    dmarc=fail (p=reject)
-Attachment: Invoice_November_2026.pdf.exe
-SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`,
-      taskInstructions: "1. Inspect the Authentication-Results: SPF and DMARC failed.\n2. Note the originating IP address: 198.51.100.77.\n3. Identify the double extension in the attachment: 'Invoice_November_2026.pdf.exe'."
+      title: "TryHackMe Incident Response Lab",
+      scenario: "Click the TryHackMe room card below to launch the Incident Response Process lab in a new tab.",
+      type: "tryhackme-rooms",
+      rooms: [
+        {
+          id: "incident-response-process",
+          tool: "Incident Response",
+          platform: "TryHackMe",
+          title: "Incident Response Process",
+          description: "Practice the NIST Incident Response lifecycle steps on a compromised Windows workstation.",
+          url: "https://tryhackme.com/room/incidentresponseprocess",
+          logo: "/soc-labs/module-06/incidentresponseprocess.png",
+          accent: "#ef4444"
+        }
+      ]
     },
 
-    challenge: {
-      question: "What is the true originating IP address of the attacker mail server that sent the spoofed email?",
-      targetKey: "198.51.100.77",
-      flag: "flag{ph1sh1ng_c0nta1nm3nt_succ3ss}",
-      hint: "Look at the Received header and Authentication-Results: sender IP is 198.51.100.77. The flag is flag{ph1sh1ng_c0nta1nm3nt_succ3ss}",
-      points: 150
-    }
+    challenge: null
   },
 
   {

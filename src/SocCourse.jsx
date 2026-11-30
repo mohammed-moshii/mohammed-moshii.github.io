@@ -1213,9 +1213,15 @@ const SocCourse = () => {
                     </div>
                   )}
 
-                  {/* LAB TYPE 10: TRYHACKME ROOM LAUNCHER (MODULE 03: SPLUNK & ELK) */}
+                  {/* LAB TYPE 10: TRYHACKME ROOM LAUNCHER (MODULES 03 & 06) */}
                   {routeModule.lab.type === 'tryhackme-rooms' && Array.isArray(routeModule.lab.rooms) && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div
+                      className={
+                        routeModule.lab.rooms.length === 1
+                          ? 'max-w-lg mx-auto w-full'
+                          : 'grid grid-cols-1 md:grid-cols-2 gap-6'
+                      }
+                    >
                       {routeModule.lab.rooms.map((room) => (
                         <a
                           key={room.id}
