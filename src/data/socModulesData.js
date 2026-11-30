@@ -340,75 +340,25 @@ export const SOC_MODULES = [
     progress: 60,
     difficulty: "Advanced",
     duration: "65 Mins",
-    slideCount: 22,
+    slideCount: 12,
     labCount: "3 / 6 Labs Completed",
     tags: ["Alert Triage", "SIEM Correlation", "Splunk SPL"],
     skills: ["Splunk SPL", "Correlation Rules", "False Positive Triage", "Alert Prioritization", "Rule Tuning"],
     summary: "Detect suspicious activity via SIEM correlation rules, perform rapid alert triage, eliminate false positives, and validate true positive intrusions.",
 
     slides: [
-      {
-        id: 1,
-        title: "The SIEM: Aggregation to Intelligence",
-        subtitle: "Search, Correlate, Alert, and Automate",
-        bullets: [
-          "Security Information and Event Management (SIEM) aggregates logs from thousands of endpoints, servers, firewalls, and cloud assets.",
-          "Leading platforms: Splunk Enterprise Security, Elastic Security, Microsoft Sentinel, IBM QRadar.",
-          "Core mechanism: Indexing raw logs ➔ Normalizing with Common Information Model (CIM) ➔ Running Scheduled Correlation Searches ➔ Firing Notable Events."
-        ],
-        diagram: `
- [ Endpoints ]  [ Firewalls ]  [ Active Directory ]  [ AWS/Azure ]
-       │              │                 │                  │
-       └──────────────┴────────┬────────┴──────────────────┘
-                               ▼
-                 [ Universal Forwarders ]
-                               ▼
-               [ Splunk Indexers / Data Pipeline ]
-                               ▼
-          [ Splunk Search Head + Correlation Searches ]
-                               ▼
-               [ SOC Alert Queue / Notable Events ]`
-      },
-      {
-        id: 2,
-        title: "Splunk SPL Syntax Essentials",
-        subtitle: "The Pipe Pipeline: index, stats, eval, and where",
-        bullets: [
-          "`index=winsec EventCode=4625`: Search Windows security logs for failed logons.",
-          "`| stats count by user, src_ip`: Aggregate results into a table counting attempts per user and IP.",
-          "`| where count > 10`: Filter for high-frequency failures indicating brute-force.",
-          "`| lookup threat_intel_feed ip AS src_ip OUTPUT is_malicious`: Enrich data in real time against threat lists."
-        ],
-        diagram: `
- index=winsec EventCode=4625
-       │
-       ▼ | stats count by user, src_ip
-       │
-       ▼ | where count > 10
-       │
-       ▼ [ ALERT FIRED: Password Spraying Detected! ]`
-      },
-      {
-        id: 3,
-        title: "Detecting Password Spraying vs Brute Force",
-        subtitle: "Understanding Adversary Authentication Tactic Differences",
-        bullets: [
-          "Brute Force: 1 User Account attacked with 10,000 different passwords (causes rapid account lockout).",
-          "Password Spraying: 10,000 User Accounts attacked with 1 or 2 common passwords (e.g. `Winter2026!`) over hours to avoid lockouts.",
-          "Detection Logic for Spraying: Count distinct users failing authentication from a single source IP within a rolling time window (`dc(user) > 20`)."
-        ]
-      },
-      {
-        id: 4,
-        title: "Statistical Anomaly Triage in SIEM",
-        subtitle: "Outlier Detection for Beaconing & Lateral Movements",
-        bullets: [
-          "Adversaries customize beacon jitter to evade static timer alerts.",
-          "Use statistical commands `eventstats avg(count) as avg_c, stdev(count) as std_c by src_ip, dest_ip`.",
-          "Filter for low standard deviation indicating tight automated loops.",
-          "Cross-reference destination IPs against VirusTotal and AbuseIPDB feeds."
-        ]
-      }
+      { id: 19, title: "Detection Engineering in a SOC", image: "/soc-slides/module-04/19.png" },
+      { id: 20, title: "Detection Engineering Process", image: "/soc-slides/module-04/20.png" },
+      { id: 21, title: "Anatomy of a Detection Rule", image: "/soc-slides/module-04/21.png" },
+      { id: 22, title: "Detection Rules in the SIEM Workflow", image: "/soc-slides/module-04/22.png" },
+      { id: 23, title: "SIEM Rules: Sigma & Splunk SPL", image: "/soc-slides/module-04/23.png" },
+      { id: 24, title: "SIEM Rules: Elastic Security (EQL, KQL, ES|QL)", image: "/soc-slides/module-04/24.png" },
+      { id: 25, title: "The Elastic (ELK) Stack", image: "/soc-slides/module-04/25.png" },
+      { id: 26, title: "Elasticsearch — Core Capabilities", image: "/soc-slides/module-04/26.png" },
+      { id: 27, title: "Logstash — Ingestion Pipeline", image: "/soc-slides/module-04/27.png" },
+      { id: 28, title: "Kibana — Visual Intelligence", image: "/soc-slides/module-04/28.png" },
+      { id: 29, title: "Beats — Lightweight Shippers", image: "/soc-slides/module-04/29.png" },
+      { id: 30, title: "Beats vs. Logstash", image: "/soc-slides/module-04/30.png" }
     ],
 
     theory: {
