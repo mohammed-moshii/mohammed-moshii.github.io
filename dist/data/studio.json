@@ -1,0 +1,203 @@
+{
+  "profile": {
+    "name": "Mohammed Moshii",
+    "handle": "",
+    "role": "Cyber Security Consultant",
+    "tagline": "Vulnerability research, offensive security, and Cyber Security Instructor",
+    "location": "Welcome to my Portfolio",
+    "email": "moshii0x00@gmail.com",
+    "resumeUrl": "#contact",
+    "socials": [
+      { "label": "YouTube", "url": "https://www.youtube.com/@moshii0x00", "handle": "@moshii0x00" },
+      { "label": "TryHackMe", "url": "https://tryhackme.com/p/Moshii", "handle": "p/Moshii · Top 1%" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mohammed-m0shii/", "handle": "in/mohammed-m0shii" },
+      { "label": "GitHub", "url": "https://github.com/mohammed-moshii", "handle": "@mohammed-moshii" }
+    ],
+    "metrics": [],
+    "disclaimer": "All 3D studio props are real-time procedural WebGL geometry. Upload your own certificates directly onto the gallery wall."
+  },
+  "projects": [
+    {
+      "id": "spatial-os",
+      "title": "Aether Spatial OS",
+      "category": "3D Web Engine",
+      "year": "2026",
+      "accent": "#e3b768",
+      "stack": ["Three.js", "GLSL Shaders", "WebGPU / WebGL2", "TypeScript"],
+      "summary": "Real-time architectural scene renderer with procedural PBR wood/plaster surfaces, volumetric light cones, and 60fps post-processing.",
+      "highlights": [
+        "Custom depth-faded volumetric moonlight & floating particle shaders",
+        "Zero-asset procedural canvas textures with live lightmap & mood blending",
+        "Hybrid spline tour camera with seamless bounded free-orbit mode"
+      ]
+    },
+    {
+      "id": "kinetic-ui",
+      "title": "Monolith Design System",
+      "category": "Design Systems",
+      "year": "2025",
+      "accent": "#7ca6e8",
+      "stack": ["Design Tokens", "CSS Houdini", "React", "Figma Plugin"],
+      "summary": "Multi-brand architectural token pipeline syncing typographic scale, optical contrast ratios, and spring physics across web and native apps.",
+      "highlights": [
+        "42 accessible color ramps verified for WCAG AAA readability",
+        "Automated Figma-to-CSS variable compiler with zero runtime overhead",
+        "Interactive motion curves calibrated for tactile hardware feel"
+      ]
+    },
+    {
+      "id": "synth-lab",
+      "title": "Harmonic Shader Lab",
+      "category": "Creative Coding",
+      "year": "2025",
+      "accent": "#d9735b",
+      "stack": ["Web Audio API", "GLSL Fragment", "Canvas 2D", "Math"],
+      "summary": "Audio-reactive generative visual studio pairing procedural Rhodes synthesis with real-time curl-noise flow fields.",
+      "highlights": [
+        "Zero-dependency Web Audio polyphonic chord & vinyl warmth engine",
+        "Real-time palette harmonizer exporting directly to studio lighting moods",
+        "Interactive mouse-attractor particle simulation running in the browser"
+      ]
+    },
+    {
+      "id": "tactile-bench",
+      "title": "Studio Hardware Deck",
+      "category": "Industrial & Embedded",
+      "year": "2024",
+      "accent": "#7ec49a",
+      "stack": ["ESP32-S3", "CAD / Fusion", "OLED UI", "WebSerial"],
+      "summary": "CNC-machined aluminum rotary dial & companion desk OLED module bridging physical studio controls with browser-based design tools.",
+      "highlights": [
+        "Magnetic encoder dial with programmable haptic detents over USB-HID",
+        "Expressive 128x64 OLED desk companion reacting to audio & build status",
+        "Anodized matte graphite enclosure with brushed brass fastener accents"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "id": "award-1",
+      "rank": "CVE Gold Cup",
+      "title": "telegramnotice · GHSA-9hc4-rm53-6f97",
+      "org": "GitHub Security Advisory",
+      "year": "2026",
+      "finish": "gold",
+      "url": "https://github.com/mifasu/telegramnotice/security/advisories/GHSA-9hc4-rm53-6f97"
+    },
+    {
+      "id": "award-2",
+      "rank": "CVE Gold Cup",
+      "title": "nazzel · GHSA-vxq3-5qxh-wv5v",
+      "org": "GitHub Security Advisory",
+      "year": "2026",
+      "finish": "gold",
+      "url": "https://github.com/ahmed-el5hatib/nazzel/security/advisories/GHSA-vxq3-5qxh-wv5v"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "org": "RED TEAM",
+      "role": "Ethical Hacking Instructor",
+      "period": "CYBER SECURITY",
+      "summary": "Hands-on offensive security training covering reconnaissance, exploitation, privilege escalation, and real-world adversary tactics.",
+      "color": "#c95b4b"
+    },
+    {
+      "id": "exp-2",
+      "org": "OFFENSIVE SEC",
+      "role": "Penetration Testing Instructor",
+      "period": "OFFENSIVE LABS",
+      "summary": "Web application, API, Active Directory, and network penetration testing methodologies with actionable remediation guidance.",
+      "color": "#4f7ec9"
+    },
+    {
+      "id": "exp-3",
+      "org": "BLUE TEAM",
+      "role": "SOC Analyst Instructor",
+      "period": "SIEM & DFIR",
+      "summary": "SOC monitoring operations, SIEM correlation, alert triage, threat hunting, and end-to-end incident response.",
+      "color": "#4ea180"
+    },
+    {
+      "id": "exp-4",
+      "org": "THREAT LABS",
+      "role": "Malware Analyst",
+      "period": "REVERSE ENG",
+      "summary": "Static and dynamic malware analysis, payload unpacking, behavior profiling, and custom detection signatures.",
+      "color": "#8b6d9e"
+    },
+    {
+      "id": "exp-5",
+      "org": "VDP RECOGNITION",
+      "role": "NASA Hall Of Fame",
+      "period": "HALL OF FAME",
+      "summary": "Officially recognized by the NASA Vulnerability Disclosure Program for responsible security vulnerability reporting.",
+      "color": "#c79a4b"
+    },
+    {
+      "id": "exp-6",
+      "org": "FORTINET",
+      "role": "Fortinet Certified Trainer",
+      "period": "AUTHORIZED FCT",
+      "summary": "Certified instructor delivering enterprise cybersecurity architecture, firewall defense, and SOC operations training.",
+      "color": "#b83a32"
+    }
+  ],
+  "monographs": [
+    {
+      "id": "book-1",
+      "title": "moshii-GPT",
+      "subtitle": "Offensive Security & AI Agent",
+      "year": "VOL I",
+      "color": "#264e3e",
+      "accent": "#e3b768",
+      "url": "https://github.com/mohammed-moshii/moshii-GPT"
+    },
+    {
+      "id": "book-2",
+      "title": "moshii-PrivEsc",
+      "subtitle": "Linux & Windows Privilege Escalation",
+      "year": "VOL II",
+      "color": "#1e3a5f",
+      "accent": "#9ec0f0",
+      "url": "https://github.com/mohammed-moshii/moshii-PrivEsc"
+    },
+    {
+      "id": "book-3",
+      "title": "Moshii-Shell",
+      "subtitle": "Interactive Reverse Shell Toolkit",
+      "year": "VOL III",
+      "color": "#5c2b29",
+      "accent": "#f0b49e",
+      "url": "https://github.com/mohammed-moshii/Moshii-Shell"
+    },
+    {
+      "id": "book-4",
+      "title": "moshii-GPT",
+      "subtitle": "Offensive Security & AI Agent",
+      "year": "VOL IV",
+      "color": "#2b2b30",
+      "accent": "#d9cfc1",
+      "url": "https://github.com/mohammed-moshii/moshii-GPT"
+    },
+    {
+      "id": "book-5",
+      "title": "moshii-GPT",
+      "subtitle": "Offensive Security & AI Agent",
+      "year": "VOL V",
+      "color": "#453a28",
+      "accent": "#e8c47a",
+      "url": "https://github.com/mohammed-moshii/moshii-GPT"
+    },
+    {
+      "id": "book-6",
+      "title": "moshii-GPT",
+      "subtitle": "Offensive Security & AI Agent",
+      "year": "VOL VI",
+      "color": "#1f3d42",
+      "accent": "#8fd4db",
+      "url": "https://github.com/mohammed-moshii/moshii-GPT"
+    }
+  ]
+}

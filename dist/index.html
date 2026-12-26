@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohammed Moshii — Cyber Security Consultant</title>
+    <meta
+      name="description"
+      content="Interactive neo-noir 3D architectural design and engineering studio with dual-monitor workspace, custom PC rig, and customizable certificate gallery wall."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3b768' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e3b768'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-GCHfD7np.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BvSIk97y.css">
+  </head>
+  <body>
+    <canvas id="gl" aria-label="Interactive 3D architectural studio room"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader-row">
+        <span class="loader-label">Staging 3D studio</span>
+        <span id="loader-pct" class="loader-pct">0%</span>
+      </div>
+      <div class="loader-track"><div id="loader-bar" class="loader-bar"></div></div>
+      <button id="btn-read-early" class="text-btn" type="button">Read accessible overview</button>
+    </div>
+
+    <!-- Top Navigation Chrome -->
+    <header class="topbar">
+      <div class="topbar-left"></div>
+
+      <nav class="topbar-actions" aria-label="Studio controls">
+        <button id="btn-orbit" class="hud-btn" type="button" aria-pressed="false" title="Toggle Free Orbit camera exploration">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)" />
+          </svg>
+          <span id="orbit-label">Free Orbit</span>
+        </button>
+
+        <button id="btn-mood" class="hud-btn" type="button" title="Switch architectural lighting mood">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="mood-label">Moonlight</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Right Architectural Progress Rail -->
+    <nav id="rail" class="rail" aria-label="Room camera stops"></nav>
+
+    <!-- Lamp Aim Mode Hint Banner -->
+    <div id="lamp-aim-banner" class="lamp-aim-banner" hidden>
+      <span><strong>Spotlight Aim</strong> — Point anywhere in the room &amp; click to lock · Or drag lamp head directly</span>
+      <div class="lamp-aim-actions">
+        <button id="btn-reset-lamp" class="hud-btn" type="button">Reset Desk Spot</button>
+        <button id="btn-exit-aim" class="hud-btn hud-btn--accent" type="button">Done</button>
+      </div>
+    </div>
+
+    <!-- Hero Bottom Overlay (Stop 0) -->
+    <section id="hero-overlay" class="hero-overlay" aria-label="Studio Introduction">
+      <div class="hero-grid">
+        <div class="hero-identity">
+          <div class="hero-title-row">
+            <h1 id="hero-name" class="hero-name">Mohammed Moshii</h1>
+            <span id="hero-handle" class="hero-handle" hidden></span>
+          </div>
+          <p id="hero-role" class="hero-role">Cyber Security Consultant</p>
+          <p id="hero-tagline" class="hero-tagline">
+            Vulnerability research, offensive security, and Cyber Security Instructor
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-footnote">
+        <span id="hero-location">Welcome to my Portfolio</span>
+      </div>
+    </section>
+
+    <!-- Floating Hover Tooltip for 3D Objects -->
+    <div id="hover-pill" class="hover-pill" hidden>
+      <span id="hover-title" class="hover-title"></span>
+      <span id="hover-sub" class="hover-sub"></span>
+    </div>
+
+    <!-- Slide-out Navigation & Settings Drawer -->
+    <aside id="menu-drawer" class="drawer" hidden aria-label="Studio navigation and settings">
+      <div class="drawer-header">
+        <span class="drawer-kicker">STUDIO NAVIGATION</span>
+        <button id="btn-close-menu" class="icon-btn" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <div id="menu-stops" class="menu-stops"></div>
+
+      <div class="drawer-divider"></div>
+
+      <div class="drawer-section">
+        <span class="drawer-kicker">LIGHTING MOOD</span>
+        <div class="segmented" role="radiogroup" aria-label="Lighting mood">
+          <button class="seg-btn" data-mood="moonlight" type="button">Moonlight</button>
+          <button class="seg-btn" data-mood="gallery" type="button">Gallery</button>
+          <button class="seg-btn" data-mood="golden" type="button">Golden</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-kicker">RENDER QUALITY</span>
+        <div class="segmented" role="radiogroup" aria-label="Render quality">
+          <button class="seg-btn" data-quality="auto" type="button">Auto</button>
+          <button class="seg-btn" data-quality="ultra" type="button">Ultra</button>
+          <button class="seg-btn" data-quality="high" type="button">High</button>
+          <button class="seg-btn" data-quality="low" type="button">Low</button>
+        </div>
+        <p id="quality-note" class="drawer-note">Ultra enables ACES filmic bloom, 2K soft shadows, and 2× retina scale.</p>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-kicker">STUDIO PROFILE</span>
+        <div class="inline-edit-group">
+          <label class="field-label" for="input-profile-name">Display Name</label>
+          <input id="input-profile-name" class="text-input" type="text" placeholder="Mohammed Moshii" />
+          <label class="field-label" for="input-profile-handle">Studio Handle</label>
+          <input id="input-profile-handle" class="text-input" type="text" placeholder="Optional handle" />
+          <label class="field-label" for="input-profile-role">Title / Craft</label>
+          <input id="input-profile-role" class="text-input" type="text" placeholder="Cyber Security Consultant" />
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-toggle-reading" class="outline-btn full-width" type="button">Switch to Accessible Reading Mode</button>
+      </div>
+    </aside>
+
+    <!-- Certificate Upload & Gallery Manager Drawer -->
+    <aside id="cert-drawer" class="drawer drawer--wide" hidden aria-label="Certificate Wall Manager">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker">CERTIFICATE GALLERY WALL</span>
+          <h2 class="drawer-title">Upload &amp; Place Certificates</h2>
+        </div>
+        <button id="btn-close-certs" class="icon-btn" type="button" aria-label="Close certificates drawer">✕</button>
+      </div>
+
+      <div class="cert-slots-bar" id="cert-slots-bar" role="tablist" aria-label="Certificate wall slots"></div>
+
+      <div id="cert-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload certificate image or PDF">
+        <input id="cert-file-input" type="file" accept="image/*,.pdf" hidden />
+        <div id="cert-preview-wrap" class="cert-preview-wrap">
+          <canvas id="cert-preview-canvas" width="420" height="300"></canvas>
+        </div>
+        <div class="dropzone-copy">
+          <strong>Drop PNG, JPG, SVG, or PDF certificate</strong>
+          <span>Or click to browse from your device. Renders directly into the 3D glass wall frame.</span>
+        </div>
+      </div>
+
+      <div class="cert-form">
+        <div class="form-row">
+          <div class="form-col">
+            <label class="field-label" for="cert-title-input">Certificate Title</label>
+            <input id="cert-title-input" class="text-input" type="text" placeholder="e.g. AWS Solutions Architect" />
+          </div>
+          <div class="form-col form-col--sm">
+            <label class="field-label" for="cert-date-input">Year</label>
+            <input id="cert-date-input" class="text-input" type="text" placeholder="2026" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label class="field-label" for="cert-issuer-input">Issuing Organization</label>
+            <input id="cert-issuer-input" class="text-input" type="text" placeholder="e.g. Google / Coursera / CompTIA" />
+          </div>
+          <div class="form-col">
+            <label class="field-label" for="cert-id-input">Credential ID / Note</label>
+            <input id="cert-id-input" class="text-input" type="text" placeholder="e.g. ID #ABC-1234" />
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <span class="drawer-kicker">FRAME FINISH</span>
+          <div class="segmented" id="cert-frame-picker">
+            <button class="seg-btn" data-frame="brass" type="button">Brushed Brass</button>
+            <button class="seg-btn" data-frame="obsidian" type="button">Obsidian</button>
+            <button class="seg-btn" data-frame="walnut" type="button">Walnut</button>
+            <button class="seg-btn" data-frame="acrylic" type="button">Acrylic</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <span class="drawer-kicker">GALLERY MATTING</span>
+          <div class="segmented" id="cert-mat-picker">
+            <button class="seg-btn" data-mat="charcoal" type="button">Charcoal Mat</button>
+            <button class="seg-btn" data-mat="alabaster" type="button">Alabaster Mat</button>
+            <button class="seg-btn" data-mat="bleed" type="button">Full Bleed</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-footer-actions">
+        <button id="btn-cert-focus" class="primary-btn" type="button">Focus Frame in 3D</button>
+        <button id="btn-cert-export" class="outline-btn" type="button">Export manifest.json</button>
+        <button id="btn-cert-clear" class="text-btn" type="button">Clear slot</button>
+      </div>
+    </aside>
+
+    <!-- Case Study / Project Modal -->
+    <div id="project-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+        <div class="modal-header">
+          <div>
+            <span id="proj-modal-cat" class="drawer-kicker">PROJECT</span>
+            <h2 id="proj-modal-title" class="modal-title"></h2>
+          </div>
+          <button id="btn-close-proj" class="icon-btn" type="button" aria-label="Close project details">✕</button>
+        </div>
+        <p id="proj-modal-summary" class="modal-summary"></p>
+        <div id="proj-modal-stack" class="tag-row"></div>
+        <ul id="proj-modal-highlights" class="modal-list"></ul>
+      </div>
+    </div>
+
+    <!-- Interactive Studio Terminal Panel (visible on Stop 3 or via button) -->
+    <div id="terminal-panel" class="terminal-panel" hidden>
+      <div class="terminal-head">
+        <span class="terminal-prompt-title">studio@moshii:~ — Interactive Desk Shell</span>
+        <div class="terminal-chips">
+          <button class="chip-btn" data-cmd="ls" type="button">ls</button>
+          <button class="chip-btn" data-cmd="./soc.sh" type="button">./soc.sh</button>
+          <button class="chip-btn" data-cmd="help" type="button">help</button>
+          <button class="chip-btn" data-cmd="whoami" type="button">whoami</button>
+          <button class="chip-btn" data-cmd="clear" type="button">clear</button>
+        </div>
+      </div>
+      <div id="terminal-log" class="terminal-log" aria-live="polite"></div>
+      <form id="terminal-form" class="terminal-form">
+        <span class="terminal-ps1">studio@moshii:~$</span>
+        <input
+          id="terminal-input"
+          class="terminal-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a command (ls, ./soc.sh, help, whoami)..."
+        />
+      </form>
+    </div>
+
+    <!-- Generative Shader & Flow-Field Lab Modal (./lab) -->
+    <div id="shader-modal" class="modal-backdrop" hidden>
+      <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="lab-title">
+        <div class="modal-header">
+          <div>
+            <span class="drawer-kicker">INTERACTIVE STUDIO EXPERIMENT</span>
+            <h2 id="lab-title" class="modal-title">Harmonic Flow-Field Lab</h2>
+          </div>
+          <button id="btn-close-lab" class="icon-btn" type="button" aria-label="Close shader lab">✕</button>
+        </div>
+        <div class="lab-canvas-wrap">
+          <canvas id="lab-canvas" width="760" height="380"></canvas>
+        </div>
+        <div class="lab-controls">
+          <label class="lab-slider">
+            <span>Curl Turbulence</span>
+            <input id="lab-turbulence" type="range" min="0.4" max="3.2" step="0.1" value="1.5" />
+          </label>
+          <label class="lab-slider">
+            <span>Stream Speed</span>
+            <input id="lab-speed" type="range" min="0.4" max="2.8" step="0.1" value="1.2" />
+          </label>
+          <div class="lab-palettes">
+            <button class="seg-btn active" data-palette="brass" type="button">Noir Brass</button>
+            <button class="seg-btn" data-palette="moonlight" type="button">Moonlight</button>
+            <button class="seg-btn" data-palette="ember" type="button">Crimson</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone Contact Device Popup (Stop 7) -->
+    <div id="phone-modal" class="modal-backdrop" hidden>
+      <div class="phone-device" role="dialog" aria-modal="true" aria-labelledby="phone-modal-title">
+        <span class="phone-btn-side phone-btn-side--vol1" aria-hidden="true"></span>
+        <span class="phone-btn-side phone-btn-side--vol2" aria-hidden="true"></span>
+        <span class="phone-btn-side phone-btn-side--pwr" aria-hidden="true"></span>
+
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span id="phone-clock" class="phone-clock">22:40</span>
+            <div class="phone-island" aria-hidden="true">
+              <span class="phone-island-cam"></span>
+            </div>
+            <div class="phone-sys-icons" aria-hidden="true">
+              <span class="phone-signal"><span></span><span></span><span></span><span></span></span>
+              <span class="phone-battery"><span></span></span>
+            </div>
+          </div>
+
+          <div class="phone-top-bar">
+            <span class="phone-status-pill"><span class="phone-online-dot"></span>Studio Line</span>
+            <button id="btn-close-phone" class="phone-close-btn" type="button" aria-label="Put phone down">✕</button>
+          </div>
+
+          <div class="phone-contact-hero">
+            <div id="phone-avatar" class="phone-avatar" aria-hidden="true">MM</div>
+            <h2 id="phone-modal-title" class="phone-contact-name">Mohammed Moshii</h2>
+            <p id="phone-role" class="phone-contact-role">Cyber Security Consultant</p>
+            <p id="phone-bio" class="phone-contact-bio"></p>
+          </div>
+
+          <div class="phone-quick-actions">
+            <a id="phone-mailto" class="phone-action-tile" href="mailto:moshii0x00@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              <span>Email</span>
+            </a>
+            <button id="btn-copy-email" class="phone-action-tile" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="btn-copy-label">Copy Mail</span>
+            </button>
+            <button id="btn-phone-hangup" class="phone-action-tile phone-action-tile--end" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.9a16 16 0 0 0 4 4l1.26-1.22a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+              </svg>
+              <span>Put Down</span>
+            </button>
+          </div>
+
+          <div id="phone-links" class="phone-links"></div>
+
+          <div class="phone-home-wrap">
+            <span class="phone-home-bar" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Static Reading Fallback -->
+    <main id="reading-view" class="reading-view" hidden>
+      <div class="reading-inner">
+        <div class="reading-top">
+          <span class="drawer-kicker">ACCESSIBLE READING MODE</span>
+          <button id="btn-exit-reading" class="hud-btn hud-btn--accent" type="button">Return to 3D Studio</button>
+        </div>
+        <div id="reading-content"></div>
+      </div>
+    </main>
+
+  </body>
+</html>

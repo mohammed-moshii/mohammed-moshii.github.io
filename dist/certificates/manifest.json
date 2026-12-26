@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "note": "Drop certificate image/PDF files into public/certificates/ and update entries below, or upload live inside the 3D Studio.",
+  "slots": [
+    {
+      "slot": 1,
+      "title": "Fortinet Certified Trainer Cybersecurity",
+      "issuer": "Fortinet Training Institute",
+      "date": "November 26, 2026",
+      "credentialId": "0836928800MA",
+      "credentialUrl": "https://www.credly.com/badges/056d7680-8641-444d-ac8b-ce8b03772097/public_url",
+      "openUrlOnClick": true,
+      "image": "/certificates/fortinet-fct-cybersecurity.png",
+      "frameStyle": "brass",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    },
+    {
+      "slot": 2,
+      "title": "Fortinet Certified Professional Secure Networking",
+      "issuer": "Fortinet Training Institute",
+      "date": "March 24, 2026",
+      "credentialId": "8832843717MA",
+      "credentialUrl": "",
+      "image": "/certificates/fortinet-fcp-secure-networking.png",
+      "frameStyle": "obsidian",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    },
+    {
+      "slot": 3,
+      "title": "Certified SOC Analyst (C|SA)",
+      "issuer": "EC-Council",
+      "date": "07 March, 2024",
+      "credentialId": "ECC4369502781",
+      "credentialUrl": "",
+      "image": "/certificates/ec-council-csa.jpg",
+      "frameStyle": "walnut",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    },
+    {
+      "slot": 4,
+      "title": "Advanced Penetration Techniques",
+      "issuer": "Packt · Coursera",
+      "date": "Dec 20, 2026",
+      "credentialId": "X7IW8TFBKAAH",
+      "credentialUrl": "https://coursera.org/verify/X7IW8TFBKAAH",
+      "image": "/certificates/packt-advanced-penetration-techniques.jpg",
+      "frameStyle": "brass",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    },
+    {
+      "slot": 5,
+      "title": "Practical Hacking Course",
+      "issuer": "Cypher Academy",
+      "date": "DEC 2026",
+      "credentialId": "CYPHER-PHC-2026",
+      "credentialUrl": "",
+      "image": "/certificates/cypher-practical-hacking.jpg",
+      "frameStyle": "brass",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    },
+    {
+      "slot": 6,
+      "title": "Practical Ethical Hacking",
+      "issuer": "TCM Security",
+      "date": "03/11/2023",
+      "credentialId": "cert_x5x9r2y3",
+      "credentialUrl": "",
+      "image": "/certificates/tcm-peh.jpg",
+      "frameStyle": "obsidian",
+      "matStyle": "bleed",
+      "isPlaceholder": false
+    }
+  ]
+}
